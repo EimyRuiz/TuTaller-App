@@ -30,6 +30,9 @@ class _ResultadoJuegoState extends State<ResultadoJuego> {
 
   bool get _perdio => widget.estado.sinVidas;
 
+  /// Terminó, pero el mini reto quedó sin hacer.
+  bool get _aMedias => !_perdio && widget.estado.aMedias;
+
   @override
   void initState() {
     super.initState();
@@ -62,9 +65,12 @@ class _ResultadoJuegoState extends State<ResultadoJuego> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
       children: [
-        Text(_perdio ? 'FIN DE LA PARTIDA' : 'CASO RESUELTO', style: Tema.kicker),
+        Text(_perdio ? 'FIN DE LA PARTIDA' : (_aMedias ? 'CASO CASI RESUELTO' : 'CASO RESUELTO'), style: Tema.kicker),
         const SizedBox(height: 6),
-        Text(_perdio ? 'El carro se quedó en el taller' : '¡Carro reparado!', style: Tema.titulo),
+        Text(
+          _perdio ? 'El carro se quedó en el taller' : (_aMedias ? 'Carro reparado a medias' : '¡Carro reparado!'),
+          style: Tema.titulo,
+        ),
         const SizedBox(height: 6),
         Text('${c.codigo} · ${c.significado}', style: Tema.nota.copyWith(fontSize: 14)),
         const SizedBox(height: 18),
@@ -141,7 +147,7 @@ class _ResultadoJuegoState extends State<ResultadoJuego> {
         ),
         const SizedBox(height: 8),
         // ---------- solución ----------
-        if (_perdio) ...[
+        if (_perdio || _aMedias) ...[
           const Text('LA SOLUCIÓN COMPLETA', style: Tema.kicker),
           const SizedBox(height: 10),
           _bloque('Módulo', '**${c.modulo}**. ${c.porQueModulo}'),

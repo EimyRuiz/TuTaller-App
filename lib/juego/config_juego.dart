@@ -19,14 +19,22 @@ class Puntos {
   static const int pista = 50; // lo que cuesta cada pista
   static const int maxPistas = 2; // pistas por partida
   static const int errorOrden = 30; // tocar un paso fuera de orden en la secuencia de taller
+  static const int trampa = 25; // tocar un paso trampa en el mini reto "pasos en orden"
+  static const int fueraDeOrden = 10; // tocar un paso correcto pero antes de tiempo en el mini reto
+  static const int piezaMal = 15; // poner una pieza en el lugar equivocado
   static const int derrame = 20; // pasarse de la zona al llenar el ATF
-  // (trampa, fueraDeOrden y piezaMal son de los retos reales: se agregan en la Fase 3)
 }
 
 const int vidasIniciales = 3;
 
-/// Tiempo de cada intento del mini reto, en segundos (empieza con el primer toque).
-const int tiempoRetoLlenar = 25;
+/// Tiempo de cada intento del mini reto, en segundos
+/// (empieza a correr con el primer toque, no al abrir la pantalla).
+class TiemposReto {
+  TiemposReto._();
+  static const int llenar = 25;
+  static const int arrastrar = 25;
+  static const int orden = 30;
+}
 
 // ---------- Rangos ----------
 // Puntaje máximo: 100 + 150 + 120 + 80 + 100 = 550 de base + 5 bonus de 30 = 700.

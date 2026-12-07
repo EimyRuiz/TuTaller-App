@@ -16,6 +16,10 @@ Proyecto del SENA · programa ADSO. Funciona **sin internet**.
 - Intro → escáner → módulo → revisión con relojes de aguja → diagnóstico → acciones → orden de taller → mini reto → resultado.
 - 3 vidas, 2 pistas, bonus de rapidez, pausa, rangos (Aprendiz / Técnico / Maestro) y récord guardado.
 
+**Fase 3 – mini retos reales**
+- LLENAR (P17F900), ORDEN (P0218 y P0601) y ARRASTRAR (U0101, U0100 y P0606).
+- Instrucciones antes de empezar, cuenta atrás desde el primer toque, un reintento con otra variación.
+
 ## Cómo ejecutarla
 Con un celular Android conectado (modo depuración USB activado):
 
@@ -52,7 +56,8 @@ lib/
     config_juego.dart  → puntos, vidas, pistas y rangos (de referencia/config.js)
     estado_juego.dart  → estado de la partida (sin widgets, fácil de probar)
     juego.dart         → une los pasos de una partida
-    reto.dart          → elige el mini reto (aquí se cambian en la Fase 3)
+    reto.dart          → elige el mini reto de cada caso
+    retos/             → los 3 mini retos: llenar, orden y arrastrar (+ marco común)
 assets/svg/            → dibujos originales del carro y la grúa
 CREDITOS.md            → créditos (también se muestran dentro de la app)
 referencia/            → archivos de la página web usados como fuente de los textos

@@ -224,6 +224,14 @@ class EstadoJuego extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// El mini reto falló dos veces: pierde una vida y el carro queda "reparado a medias".
+  bool aMedias = false;
+
+  void retoFallido() {
+    aMedias = true;
+    perderVida();
+  }
+
   void perderVida() {
     if (_vidas > 0) _vidas--;
     notifyListeners();
