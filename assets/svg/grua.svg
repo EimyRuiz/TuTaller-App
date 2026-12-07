@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 425 170">
+<!-- Dibujo original (de referencia/graficos.js): grúa vista de lado, la cabina mira a la derecha. Sin logos ni marcas. -->
+<defs>
+<clipPath id="caja"><rect x="40" y="70" width="232" height="26"/></clipPath>
+<radialGradient id="baliza-luz"><stop offset="0" stop-color="#ffb21f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb21f" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="200" cy="151" rx="210" ry="7" fill="#000" opacity=".65"/>
+<path d="M230,70 L64,26 L54,36 L220,82 Z" fill="#c98a12" stroke="#5b3d05"/>
+<path d="M58,32 L-4,94" stroke="#9aa0a8" stroke-width="2.5"/>
+<path d="M-4,94 q-8,0 -8,8 q0,8 8,8" stroke="#cfd4db" stroke-width="4" fill="none"/>
+<rect x="-16" y="104" width="76" height="8" rx="2" fill="#2b2b2f"/>
+<rect x="40" y="96" width="360" height="16" fill="#1e1e22"/>
+<rect x="40" y="70" width="232" height="26" fill="#e6a21a"/>
+<g clip-path="url(#caja)"><polygon points="4,96 15,96 41,70 30,70" fill="#1b1b1b"/><polygon points="26,96 37,96 63,70 52,70" fill="#1b1b1b"/><polygon points="48,96 59,96 85,70 74,70" fill="#1b1b1b"/><polygon points="70,96 81,96 107,70 96,70" fill="#1b1b1b"/><polygon points="92,96 103,96 129,70 118,70" fill="#1b1b1b"/><polygon points="114,96 125,96 151,70 140,70" fill="#1b1b1b"/><polygon points="136,96 147,96 173,70 162,70" fill="#1b1b1b"/><polygon points="158,96 169,96 195,70 184,70" fill="#1b1b1b"/><polygon points="180,96 191,96 217,70 206,70" fill="#1b1b1b"/><polygon points="202,96 213,96 239,70 228,70" fill="#1b1b1b"/><polygon points="224,96 235,96 261,70 250,70" fill="#1b1b1b"/><polygon points="246,96 257,96 283,70 272,70" fill="#1b1b1b"/><polygon points="268,96 279,96 305,70 294,70" fill="#1b1b1b"/></g>
+<rect x="40" y="70" width="232" height="26" fill="none" stroke="#5b3d05"/>
+<path d="M270,96 L270,30 Q270,22 278,22 L340,22 Q350,22 356,30 L384,62 Q392,66 396,72 L396,96 Z" fill="#e9e9ee" stroke="#9aa0a8"/>
+<path d="M282,32 L338,32 L360,60 L282,60 Z" fill="#14212f"/>
+<path d="M290,34 L304,34 L296,58 L286,58 Z" fill="#fff" opacity=".15"/>
+<text x="292" y="84" font-size="11" font-weight="700" fill="#d31f2a" font-family="sans-serif" letter-spacing="1">GRÚA 24H</text>
+<circle cx="313" cy="17" r="26" fill="url(#baliza-luz)"/>
+<rect x="300" y="13" width="26" height="9" rx="3" fill="#ffb21f"/>
+<rect x="390" y="74" width="8" height="8" fill="#eaf6ff"/>
+<rect x="40" y="76" width="6" height="12" fill="#ff2a3a"/>
+<g transform="translate(110,120)"><circle r="30" fill="#0c0c0e"/><circle r="18" fill="#3a3c42" stroke="#9aa0a8" stroke-width="2"/><path d="M0,-17 L0,17 M-17,0 L17,0" stroke="#bfc4cb" stroke-width="3"/><circle r="5" fill="#ddd"/></g><g transform="translate(330,120)"><circle r="30" fill="#0c0c0e"/><circle r="18" fill="#3a3c42" stroke="#9aa0a8" stroke-width="2"/><path d="M0,-17 L0,17 M-17,0 L17,0" stroke="#bfc4cb" stroke-width="3"/><circle r="5" fill="#ddd"/></g>
+</svg>

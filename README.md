@@ -4,11 +4,17 @@ App móvil para Android hecha con **Flutter (Dart)**. Es la versión nativa de l
 
 Proyecto del SENA · programa ADSO. Funciona **sin internet**.
 
-## Qué tiene (fase 1)
+## Qué tiene
+**Fase 1 – contenido**
 - Portada animada con el botón **Entrar**.
-- Menú: **Caja automática (TCM)**, **Motor (ECM)**, **Jugar** (próximamente) y **Créditos**.
+- Menú: **Caja automática (TCM)**, **Motor (ECM)**, **Jugar** y **Créditos**.
 - TCM y ECM: 5 tarjetas deslizables cada uno (Qué es · Qué lleva · Cómo funciona · Cómo se daña · Cómo se repara), con paneles de datos y códigos de falla.
 - La app recuerda en qué tarjeta quedaste.
+
+**Fase 2 – juego de diagnóstico**
+- 6 casos (3 del TCM y 3 del ECM), uno al azar por partida.
+- Intro → escáner → módulo → revisión con relojes de aguja → diagnóstico → acciones → orden de taller → mini reto → resultado.
+- 3 vidas, 2 pistas, bonus de rapidez, pausa, rangos (Aprendiz / Técnico / Maestro) y récord guardado.
 
 ## Cómo ejecutarla
 Con un celular Android conectado (modo depuración USB activado):
@@ -41,8 +47,13 @@ lib/
   datos/modulos.dart   → textos y datos del TCM y el ECM
   pantallas/           → portada, menú, capítulo (TCM/ECM) y créditos
   widgets/             → negrilla (**así**), anillos, paneles de datos, íconos, fondo
-  juego/               → (vacía) para la fase del juego
-assets/svg/            → dibujos originales del carro
+  juego/               → el juego (un archivo por pantalla)
+    casos.dart         → los 6 casos (textos de referencia/casos.js)
+    config_juego.dart  → puntos, vidas, pistas y rangos (de referencia/config.js)
+    estado_juego.dart  → estado de la partida (sin widgets, fácil de probar)
+    juego.dart         → une los pasos de una partida
+    reto.dart          → elige el mini reto (aquí se cambian en la Fase 3)
+assets/svg/            → dibujos originales del carro y la grúa
 CREDITOS.md            → créditos (también se muestran dentro de la app)
 referencia/            → archivos de la página web usados como fuente de los textos
 ```

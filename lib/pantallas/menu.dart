@@ -1,11 +1,12 @@
 // ============================================================
 //  menu.dart → menú principal con las 4 opciones
-//  "Jugar" está desactivado hasta la siguiente fase.
+//  "Jugar" abre el menú del juego.
 // ============================================================
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../datos/modulos.dart';
+import '../juego/menu_juego.dart';
 import '../tema.dart';
 import '../widgets/fondo.dart';
 import '../widgets/iconos.dart';
@@ -54,13 +55,12 @@ class Menu extends StatelessWidget {
                 color: Tema.azul,
                 onTap: () => _abrir(context, const PantallaModulo(modulo: ecm)),
               ),
-              const _BotonMenu(
+              _BotonMenu(
                 titulo: 'Jugar',
                 sub: 'Diagnostica fallas como en el taller',
                 icono: TipoIcono.jugar,
-                color: Tema.gris,
-                etiqueta: 'Próximamente',
-                onTap: null, // desactivado (fase 2)
+                color: Tema.rojoClaro,
+                onTap: () => _abrir(context, const MenuJuego()),
               ),
               _BotonMenu(
                 titulo: 'Créditos',
@@ -84,7 +84,6 @@ class _BotonMenu extends StatelessWidget {
     required this.icono,
     required this.color,
     required this.onTap,
-    this.etiqueta,
   });
 
   final String titulo;
@@ -92,7 +91,6 @@ class _BotonMenu extends StatelessWidget {
   final TipoIcono icono;
   final Color color;
   final VoidCallback? onTap;
-  final String? etiqueta;
 
   @override
   Widget build(BuildContext context) {
@@ -129,20 +127,7 @@ class _BotonMenu extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (etiqueta != null)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Tema.gris),
-                          ),
-                          child: Text(
-                            etiqueta!,
-                            style: const TextStyle(fontSize: 12, letterSpacing: 1, color: Tema.gris),
-                          ),
-                        )
-                      else
-                        Icon(Icons.chevron_right, color: color),
+                      Icon(Icons.chevron_right, color: color),
                     ],
                   ),
                 ),
