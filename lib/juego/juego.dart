@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tema.dart';
-import '../widgets/fondo.dart';
+import '../widgets/fondo_animado.dart';
 import 'acciones.dart';
 import 'diagnostico.dart';
 import 'escaner.dart';
@@ -107,7 +107,9 @@ class _PantallaJuegoState extends State<PantallaJuego> {
             if (!salio && !e.suspendido) mostrarPausa(context, e);
           },
           child: Scaffold(
-            body: Fondo(
+            // fondo animado de la web (fondo.js); quieto en pausa y detrás de la intro
+            body: FondoAnimado(
+              pausado: e.suspendido || e.paso == PasoJuego.intro,
               color: e.paso == PasoJuego.intro ? Colors.transparent : Tema.azul,
               alineacion: const Alignment(0.8, -1),
               child: SafeArea(

@@ -2,14 +2,18 @@
 //  modulo.dart → paso 3: ¿qué módulo revisas, TCM o ECM?
 //  El jugador toca una de dos zonas del carro: la caja o el motor.
 //  Error: pierde una vida y se explica en una frase (porQueModulo).
+//  Se ve como en la web (style.css, "módulo"): carro holográfico con
+//  brillo y dos etiquetas con borde ámbar punteado sobre los rectángulos
+//  del dibujo (TCM y ECM). Acierto: borde verde; error: borde rojo.
 // ============================================================
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../tema.dart';
+import '../widgets/iconos.dart';
 import '../widgets/texto_negrilla.dart';
 import 'casos.dart';
 import 'config_juego.dart';
+import 'dibujos.dart';
 import 'estado_juego.dart';
 import 'marco_juego.dart';
 
@@ -51,23 +55,28 @@ class _ModuloJuegoState extends State<ModuloJuego> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
         children: [
-          LayoutBuilder(
-            builder: (context, c) {
-              final w = c.maxWidth;
-              final s = w / 370; // escala del viewBox del carro
-              final h = 130 * s;
-              return SizedBox(
-                width: w,
-                height: h,
-                child: Stack(
-                  children: [
-                    Positioned.fill(child: SvgPicture.asset('assets/svg/carro_contorno.svg', width: w, height: h)),
-                    _zona(s, const Rect.fromLTRB(112, 34, 230, 106), 'TCM', 'Caja'),
-                    _zona(s, const Rect.fromLTRB(244, 26, 364, 98), 'ECM', 'Motor'),
-                  ],
-                ),
-              );
-            },
+          // carro con sus dos zonas (padding del .mod-carro en celular)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0, 16, 6, 10),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final w = c.maxWidth;
+                final h = w / CarroHolografico.proporcion;
+                return SizedBox(
+                  width: w,
+                  height: h,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const Positioned.fill(child: CarroHolografico()),
+                      // centros de los rectángulos del dibujo: TCM (172, 78) y ECM (311, 59)
+                      _zona(Offset(w * 0.465, h * 0.60), 'TCM', 'Caja', const Icono(TipoIcono.engranaje, color: Tema.azul, tamano: 22)),
+                      _zona(Offset(w * 0.84, h * 0.45), 'ECM', 'Motor', const IconoChip(color: Tema.azul, tamano: 22)),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
           const SizedBox(height: 14),
           for (final id in ['TCM', 'ECM']) _tarjetaInfo(infoModulos[id]!),
@@ -86,46 +95,67 @@ class _ModuloJuegoState extends State<ModuloJuego> {
     );
   }
 
-  /// Zona táctil sobre el dibujo (en coordenadas del viewBox 370 × 130).
-  Widget _zona(double s, Rect r, String modulo, String nombre) {
+  /// Etiqueta táctil centrada en [centro] (como .zona-mod de la web).
+  Widget _zona(Offset centro, String modulo, String nombre, Widget icono) {
     final correcto = modulo == widget.estado.caso.modulo;
-    Color color = Tema.azul;
+    var borde = ambar.withValues(alpha: 0.7);
+    var solido = false;
+    var opacidad = 1.0;
+    List<BoxShadow> brillo = const [];
     if (_respondido) {
       if (correcto) {
-        color = Tema.verde;
+        borde = Tema.verde;
+        solido = true;
+        brillo = [BoxShadow(color: Tema.verde.withValues(alpha: 0.4), blurRadius: 22)];
       } else if (_elegido == modulo) {
-        color = Tema.rojoClaro;
+        borde = Tema.rojo;
+        solido = true;
+        brillo = [BoxShadow(color: Tema.rojo.withValues(alpha: 0.45), blurRadius: 22)];
       } else {
-        color = Tema.grisOscuro;
+        opacidad = 0.6;
       }
     }
     return Positioned(
-      left: r.left * s,
-      top: r.top * s,
-      width: r.width * s,
-      height: r.height * s,
-      child: Semantics(
-        button: true,
-        label: '$nombre ($modulo)',
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: _respondido ? null : () => _elegir(modulo),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: color.withValues(alpha: 0.9), width: 1.5),
-              ),
-              alignment: Alignment.bottomCenter,
-              padding: const EdgeInsets.only(bottom: 4),
-              child: FittedBox(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(8)),
-                  child: Text(nombre.toUpperCase(), style: TextStyle(color: color == Tema.grisOscuro ? Tema.gris : color, fontWeight: FontWeight.w800, letterSpacing: 2, fontSize: 13)),
+      left: centro.dx,
+      top: centro.dy,
+      child: FractionalTranslation(
+        translation: const Offset(-0.5, -0.5),
+        child: Opacity(
+          opacity: opacidad,
+          child: Semantics(
+            button: true,
+            label: '$nombre ($modulo)',
+            child: GestureDetector(
+              onTap: _respondido ? null : () => _elegir(modulo),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                decoration: BoxDecoration(
+                  color: const Color(0xE0080C14),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: brillo,
+                ),
+                child: CustomPaint(
+                  foregroundPainter: BordePunteado(color: borde, solido: solido),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        icono,
+                        const SizedBox(width: 6),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(modulo, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 1.9, height: 1)),
+                            const SizedBox(height: 3),
+                            Text(nombre.toUpperCase(), style: const TextStyle(fontSize: 10, letterSpacing: 1.2, color: Color(0xFF8FDCFF), height: 1)),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
