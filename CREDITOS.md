@@ -11,6 +11,7 @@ Hecho por **Eimy Ruiz**, aprendiz del **SENA**, programa **ADSO** (Análisis y D
 
 ## Gráficos
 - El dibujo del carro, su contorno y los íconos son **dibujos originales** hechos con código (SVG).
+- El ícono de la app (engranaje y módulo TCM ECM) es una **imagen propia de la autora**.
 - La app no usa imágenes de internet, modelos 3D de terceros, logos ni marcas.
 - Los modelos 3D de la página web (con licencias CC BY-NC-SA y CC BY) **no** están incluidos en esta app.
 

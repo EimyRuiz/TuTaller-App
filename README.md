@@ -59,6 +59,7 @@ lib/
     reto.dart          → elige el mini reto de cada caso
     retos/             → los 3 mini retos: llenar, orden y arrastrar (+ marco común)
 assets/svg/            → dibujos originales del carro y la grúa
+assets/icono/          → ícono de la app: imagen propia de la autora (se genera con `dart run flutter_launcher_icons`)
 CREDITOS.md            → créditos (también se muestran dentro de la app)
 referencia/            → archivos de la página web usados como fuente de los textos
 ```

@@ -44,6 +44,21 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+# Ícono de lanzamiento (solo Android). Regenerar con: dart run flutter_launcher_icons
+# - image_path: ícono clásico (Android 7 y anteriores), arte cuadrado a sangre.
+# - adaptive_icon_*: ícono adaptativo (Android 8+). El color es el fondo real
+#   del ícono; el frente lleva el arte reducido para que el engranaje y el
+#   texto TCM ECM queden dentro del círculo seguro de 66 dp.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icono/icono_fondo_completo.png"
+  adaptive_icon_background: "#070607"
+  adaptive_icon_foreground: "assets/icono/icono_adaptativo_frente.png"
+  # el frente ya trae su margen: sin el inset extra de 16 % que pone el paquete
+  adaptive_icon_foreground_inset: 0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
