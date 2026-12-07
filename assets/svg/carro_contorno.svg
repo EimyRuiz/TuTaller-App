@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 130" fill="none" stroke="#35b4ff" stroke-width="1.6" stroke-linejoin="round">
+<!-- Contorno holográfico del carro (de referencia/graficos.js) -->
+<path d="M10,80 L10,60 Q11,48 24,44 L42,24 Q48,15 62,14 L214,13 Q232,13 248,23 L286,43 Q330,48 348,56 Q357,60 357,72 L355,86 Q353,92 345,92 L314,92 A34,34 0 0 0 246,92 L114,92 A34,34 0 0 0 46,92 L20,92 Q10,92 10,84 Z"/><path d="M48,42 L63,22 Q67,19 75,19 L148,19 L148,42 Z"/><path d="M156,42 L156,19 L212,19 Q226,19 238,27 L262,42 Z"/>
+<path d="M152,44 L152,88 M236,44 Q240,68 238,88 M28,58 Q140,50 330,55"/>
+<circle cx="80" cy="90" r="27"/><circle cx="80" cy="90" r="16"/>
+<circle cx="280" cy="90" r="27"/><circle cx="280" cy="90" r="16"/>
+<rect x="150" y="70" width="44" height="16" rx="3" stroke="#d31f2a" stroke-width="2"/>
+<rect x="292" y="50" width="38" height="18" rx="3" stroke="#7fd8ff" stroke-width="2"/>
+</svg>

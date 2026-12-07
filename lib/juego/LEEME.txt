@@ -1,0 +1,1 @@
+// Carpeta reservada para el juego (fase siguiente). Por ahora está vacía.
