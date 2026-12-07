@@ -2,11 +2,14 @@
 //  portada.dart → pantalla de entrada animada
 //  Aparecen el nombre y el modelo, el carro entra desde la
 //  izquierda (con un brillo rojo detrás) y luego el botón "Entrar".
+//  El carro es el modelo 3D de la página (widgets/carro_3d.dart), girando
+//  suave; mientras carga, o si falla, se ve el dibujo SVG.
 // ============================================================
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../tema.dart';
+import '../widgets/carro_3d.dart';
 import '../widgets/fondo.dart';
 import 'menu.dart';
 
@@ -205,11 +208,18 @@ class _CarroAnimado extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SvgPicture.asset(
-                    'assets/svg/carro.svg',
-                    width: ancho,
-                    height: alto,
-                    semanticsLabel: 'Dibujo de un carro familiar deportivo rojo',
+                  // carro 3D girando; el SVG es el respaldo (mientras carga o si falla)
+                  Positioned.fill(
+                    child: Carro3D(
+                      respaldo: Center(
+                        child: SvgPicture.asset(
+                          'assets/svg/carro.svg',
+                          width: ancho,
+                          height: alto,
+                          semanticsLabel: 'Dibujo de un carro familiar deportivo rojo',
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -109,7 +109,7 @@ const String notaValores = 'Valores típicos de referencia';
 
 // NOTA: en la página, "Qué lleva" y "Cómo funciona" tienen la línea
 // "Resaltado: ..." que habla de las piezas iluminadas en el modelo 3D.
-// En la app no hay modelo 3D, así que esa línea no se muestra.
+// En las tarjetas de la app no hay modelo 3D (solo en la portada), así que esa línea no se muestra.
 
 const Modulo tcm = Modulo(
   id: 'tcm',

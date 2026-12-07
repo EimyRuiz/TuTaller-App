@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TuTaller: HTTP sin cifrar SOLO hacia el mismo celular (localhost / 127.0.0.1).
+  flutter_3d_controller sirve el modelo 3D (assets/modelo/rs6_simple.glb) desde un
+  servidor local dentro de la app. Cualquier otra dirección sigue bloqueada.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
